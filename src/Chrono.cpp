@@ -186,7 +186,7 @@ namespace ECLIPS3
    // 1970-01-01 was a Thursday (weekday 4).
    CIVIL Civil_From_Dt (int64_t dt)
    {
-      CIVIL   Civil;
+      CIVIL   cvResult;
       int64_t nDays    = Floor_Div (dt, DT_PER_DAY);
       int64_t nMilli   = dt - nDays * DT_PER_DAY;
       int64_t nWeekday = (nDays + 4) % 7;
@@ -199,25 +199,25 @@ namespace ECLIPS3
 
       Civil_From_Days (nDays, nYear, nMonth, nDay);
 
-      Civil.wYear      = static_cast<int16_t> (nYear);
-      Civil.bMonth     = static_cast<uint8_t> (nMonth);
-      Civil.bDay       = static_cast<uint8_t> (nDay);
-      Civil.bWeekday   = static_cast<uint8_t> (nWeekday);
-      Civil.bHour      = static_cast<uint8_t> (nMilli / 3600000);
-      Civil.bMinute    = static_cast<uint8_t> (nMilli / 60000 % 60);
-      Civil.bSecond    = static_cast<uint8_t> (nMilli / 1000 % 60);
-      Civil.dwFraction = static_cast<uint32_t> (nMilli % 1000 * 10000);
+      cvResult.wYear      = static_cast<int16_t> (nYear);
+      cvResult.bMonth     = static_cast<uint8_t> (nMonth);
+      cvResult.bDay       = static_cast<uint8_t> (nDay);
+      cvResult.bWeekday   = static_cast<uint8_t> (nWeekday);
+      cvResult.bHour      = static_cast<uint8_t> (nMilli / 3600000);
+      cvResult.bMinute    = static_cast<uint8_t> (nMilli / 60000 % 60);
+      cvResult.bSecond    = static_cast<uint8_t> (nMilli / 1000 % 60);
+      cvResult.dwFraction = static_cast<uint32_t> (nMilli % 1000 * 10000);
 
-      return Civil;
+      return cvResult;
    }
 
    // The weekday is ignored; the fraction is cut to the millisecond.
-   bool Dt_From_Civil (const CIVIL& Civil, int64_t& dt)
+   bool Dt_From_Civil (const CIVIL& cvTime, int64_t& dt)
    {
       bool bResult = false;
 
-      if (Civil.dwFraction <= 9999999)
-         bResult = Dt_From_Parts (Civil.wYear, Civil.bMonth, Civil.bDay, Civil.bHour, Civil.bMinute, Civil.bSecond, Civil.dwFraction / 10000, dt);
+      if (cvTime.dwFraction <= 9999999)
+         bResult = Dt_From_Parts (cvTime.wYear, cvTime.bMonth, cvTime.bDay, cvTime.bHour, cvTime.bMinute, cvTime.bSecond, cvTime.dwFraction / 10000, dt);
 
       return bResult;
    }

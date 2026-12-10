@@ -40,7 +40,7 @@ namespace ECLIPS3
    // conventions: full year, month 1-12 (0 is invalid), weekday 0-6 from
    // Sunday. The sub-second is 100 ns units (0 to 9,999,999), the one grain
    // that holds both a millisecond and a 1/64 s exactly. Same layout as the
-   // WASM ABI's SNEEZE_ABI_CIVIL.
+   // WASM ABI's SNEEZE_ABI_CIVIL. A CIVIL variable's prefix is cv (cvNow).
 
    struct CIVIL
    {
@@ -63,7 +63,7 @@ namespace ECLIPS3
    int64_t     Tm_From_Tt    (int64_t tt);
 
    CIVIL       Civil_From_Dt (int64_t dt);
-   bool        Dt_From_Civil (const CIVIL& Civil, int64_t& dt);
+   bool        Dt_From_Civil (const CIVIL& cvTime, int64_t& dt);
 
    // ISO-8601 UTC. Iso_From_Dt writes whole seconds, fixed width
    // ("2027-01-01T00:00:00Z"), so text order is time order. Dt_From_Iso takes

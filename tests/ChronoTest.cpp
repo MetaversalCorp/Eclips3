@@ -62,18 +62,18 @@ static void Test_Scales ()
 
 static void Test_Civil ()
 {
-   CIVIL   Civil_2027 = Civil_From_Dt (DT_2027);
-   CIVIL   Civil_1969 = Civil_From_Dt (-500);
-   CIVIL   Civil_Leap = { 2028, 2, 29, 0, 12, 30, 15, 2500000 };
-   CIVIL   Civil_Bad  = { 2027, 2, 29, 0, 0, 0, 0, 0 };
-   int64_t dt         = 0;
+   CIVIL   cv2027 = Civil_From_Dt (DT_2027);
+   CIVIL   cv1969 = Civil_From_Dt (-500);
+   CIVIL   cvLeap = { 2028, 2, 29, 0, 12, 30, 15, 2500000 };
+   CIVIL   cvBad  = { 2027, 2, 29, 0, 0, 0, 0, 0 };
+   int64_t dt     = 0;
 
-   Check (Civil_2027.wYear == 2027  &&  Civil_2027.bMonth == 1  &&  Civil_2027.bDay == 1  &&  Civil_2027.bHour == 0, "2027-01-01");
-   Check (Civil_2027.bWeekday == 5, "2027-01-01 is a Friday");
-   Check (Civil_1969.wYear == 1969  &&  Civil_1969.bMonth == 12  &&  Civil_1969.bDay == 31  &&  Civil_1969.bSecond == 59  &&  Civil_1969.dwFraction == 5000000, "before 1970 floors");
-   Check (Civil_1969.bWeekday == 3, "1969-12-31 was a Wednesday");
-   Check (Dt_From_Civil (Civil_Leap, dt)  &&  Civil_From_Dt (dt).bDay == 29  &&  Civil_From_Dt (dt).dwFraction == 2500000, "civil round trip");
-   Check (!Dt_From_Civil (Civil_Bad, dt), "2027 has no Feb 29");
+   Check (cv2027.wYear == 2027  &&  cv2027.bMonth == 1  &&  cv2027.bDay == 1  &&  cv2027.bHour == 0, "2027-01-01");
+   Check (cv2027.bWeekday == 5, "2027-01-01 is a Friday");
+   Check (cv1969.wYear == 1969  &&  cv1969.bMonth == 12  &&  cv1969.bDay == 31  &&  cv1969.bSecond == 59  &&  cv1969.dwFraction == 5000000, "before 1970 floors");
+   Check (cv1969.bWeekday == 3, "1969-12-31 was a Wednesday");
+   Check (Dt_From_Civil (cvLeap, dt)  &&  Civil_From_Dt (dt).bDay == 29  &&  Civil_From_Dt (dt).dwFraction == 2500000, "civil round trip");
+   Check (!Dt_From_Civil (cvBad, dt), "2027 has no Feb 29");
 }
 
 static void Test_Iso ()
